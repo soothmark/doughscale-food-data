@@ -4,6 +4,6 @@
   "license": "ODbL-1.0",
   "source": "Open Food Facts",
   "attribution": "Open Food Facts contributors (https://world.openfoodfacts.org)",
-  "notes": "Populated monthly via scripts/sync_food_data.py --sync-off under ODbL-1.0 \u00a74.5\u20134.7.",
+  "notes": "Refreshed monthly via scripts/sync_food_data.py --sync-off under ODbL-1.0 (§4.2–4.7).",
   "items": []
 }

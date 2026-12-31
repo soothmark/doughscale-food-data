@@ -9,9 +9,14 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: monthly-sync
+  cancel-in-progress: false
+
 jobs:
   sync-food-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,23 +26,30 @@ jobs:
         env:
           USDA_FDC_API_KEY: ${{ secrets.USDA_FDC_API_KEY }}
         run: python3 scripts/sync_food_data.py --sync-usda --sync-off --audit
-      - name: Open PR if datasets changed
+      - name: Run unit tests after sync
+        run: python3 -m unittest discover -s tests -v
+      - name: Open or update PR if datasets changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet data/; then
+          if [ -z "$(git status --porcelain data/)" ]; then
             echo "No dataset changes detected."
             exit 0
           fi
-          BRANCH="chore/monthly-sync-$(date -u +%Y-%m-%d)"
+          BRANCH="chore/monthly-sync"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
+          git checkout -B "$BRANCH"
           git add data/
           git commit -m "chore(data): monthly USDA CC0 & OFF ODbL refresh"
-          git push origin "$BRANCH"
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "chore(data): monthly USDA CC0 & OFF ODbL refresh" \
-            --body "Automated monthly nutrition refresh verified by scripts/sync_food_data.py --audit."
+          git push --force-with-lease origin "$BRANCH"
+          OPEN_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$OPEN_PR" ]; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(data): monthly USDA CC0 & OFF ODbL refresh" \
+              --body "Automated monthly nutrition refresh verified by scripts/sync_food_data.py --audit and unittest."
+          else
+            echo "Updated existing open PR #$OPEN_PR."
+          fi
