@@ -1,0 +1,43 @@
+name: monthly-sync
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-food-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync USDA CC0 and Open Food Facts ODbL extracts
+        env:
+          USDA_FDC_API_KEY: ${{ secrets.USDA_FDC_API_KEY }}
+        run: python3 scripts/sync_food_data.py --sync-usda --sync-off --audit
+      - name: Open PR if datasets changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet data/; then
+            echo "No dataset changes detected."
+            exit 0
+          fi
+          BRANCH="chore/monthly-sync-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add data/
+          git commit -m "chore(data): monthly USDA CC0 & OFF ODbL refresh"
+          git push origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(data): monthly USDA CC0 & OFF ODbL refresh" \
+            --body "Automated monthly nutrition refresh verified by scripts/sync_food_data.py --audit."

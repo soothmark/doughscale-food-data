@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "dataset": "usda_cc0_dough_ingredients",
+  "license": "CC0-1.0",
+  "source": "USDA FoodData Central (SR Legacy)",
+  "items": [
+    {
+      "id": "bread_flour",
+      "name": "Wheat flour, white, bread, enriched",
+      "kcalPer100g": 361.0,
+      "proteinPer100g": 12.0,
+      "carbsPer100g": 72.5,
+      "fiberPer100g": 2.4,
+      "fatPer100g": 1.66,
+      "sodiumMgPer100g": 2.0,
+      "source": "USDA FoodData Central",
+      "fdcId": "FDC-168896",
+      "license": "CC0-1.0",
+      "attributionNote": "SR Legacy: Wheat flour, white, bread, enriched."
+    },
+    {
+      "id": "dry_yeast",
+      "name": "Leavening agents, yeast, baker's, active dry",
+      "kcalPer100g": 325.0,
+      "proteinPer100g": 40.4,
+      "carbsPer100g": 41.2,
+      "fiberPer100g": 26.9,
+      "fatPer100g": 7.61,
+      "sodiumMgPer100g": 51.0,
+      "source": "USDA FoodData Central",
+      "fdcId": "FDC-175043",
+      "license": "CC0-1.0",
+      "attributionNote": "SR Legacy: Leavening agents, yeast, baker's, active dry."
+    },
+    {
+      "id": "fresh_yeast",
+      "name": "Leavening agents, yeast, baker's, compressed",
+      "kcalPer100g": 105.0,
+      "proteinPer100g": 8.4,
+      "carbsPer100g": 18.1,
+      "fiberPer100g": 8.1,
+      "fatPer100g": 1.9,
+      "sodiumMgPer100g": 30.0,
+      "source": "USDA FoodData Central",
+      "fdcId": "FDC-175042",
+      "license": "CC0-1.0",
+      "attributionNote": "SR Legacy: Leavening agents, yeast, baker's, compressed."
+    },
+    {
+      "id": "granulated_sugar",
+      "name": "Sugars, granulated",
+      "kcalPer100g": 387.0,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 100.0,
+      "fiberPer100g": 0.0,
+      "fatPer100g": 0.0,
+      "sodiumMgPer100g": 1.0,
+      "source": "USDA FoodData Central",
+      "fdcId": "FDC-169655",
+      "license": "CC0-1.0",
+      "attributionNote": "SR Legacy: Sugars, granulated."
+    },
+    {
+      "id": "olive_oil",
+      "name": "Oil, olive, salad or cooking",
+      "kcalPer100g": 884.0,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 0.0,
+      "fiberPer100g": 0.0,
+      "fatPer100g": 100.0,
+      "sodiumMgPer100g": 2.0,
+      "source": "USDA FoodData Central",
+      "fdcId": "FDC-171413",
+      "license": "CC0-1.0",
+      "attributionNote": "SR Legacy: Oil, olive, salad or cooking."
+    },
+    {
+      "id": "table_salt",
+      "name": "Salt, table",
+      "kcalPer100g": 0.0,
+      "proteinPer100g": 0.0,
+      "carbsPer100g": 0.0,
+      "fiberPer100g": 0.0,
+      "fatPer100g": 0.0,
+      "sodiumMgPer100g": 38800.0,
+      "source": "USDA FoodData Central",
+      "fdcId": "FDC-173468",
+      "license": "CC0-1.0",
+      "attributionNote": "SR Legacy: Salt, table."
+    }
+  ]
+}
